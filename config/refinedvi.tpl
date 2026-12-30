@@ -1,0 +1,506 @@
+# RefinedVI's bindings in TrueKeys' own format (truekeys.ini, whose header explains it), with the
+# name of an action from RefinedVI.ini in place of every key a player chooses. keys_file.rs fills in the
+# keys and hands the result to TrueKeys' reader. Made from TrueKeys' default file.
+#
+#   {name}        the key chosen for that action; a line whose key is none is left out. An action of
+#                 [native] always has one: without a key it is on Slot17, which nothing presses
+#   {name_2}      its second key. An action of [native] with two keys goes on a slot, a key no keyboard
+#                 has, and both keys press the slot in [common] and [menu]: so the second key does this
+#                 action only, whatever else its first key does. key:{name} then means the slot. An
+#                 action on the mouse wheel alone has a slot too: the game has no key for a wheel
+#   !{name} = X   in this section the key does X in place of what the section's parent has for it
+#                 (without the !, on top of that). Its actions of [native] stay
+#   !!{name} = X  in place of those too
+#   -{name} = X   in place of what the parent's line for the same action gives, and of nothing else: what
+#                 other actions do with that key stays
+#   ?name LINE    only when the setting `name` is on
+#   ~foot LINE    what an arrow key does beside the menus though it has no setting (~drive: at the wheel). Where the
+#                 player walks or drives with that arrow, it is on the key this took by default instead (A for
+#                 Left), if that one has no other job there, else on none
+#   =name         in [options] and [mouse]: the setting's value
+# Several lines for one key in one section add up. Slot1 is such a key too: the
+# map stays off its key while that key does something else in [aim].
+
+[options]
+aim_key = {aim}
+tap_ms = 120
+hold_ms = 220
+pressure_key = {trigger_pressure}
+pressure_note = off
+pressure_counts = 500
+pressure_actions = SCRIPT_LT SCRIPT_RT CONTEXT_LT CONTEXT_RT
+# A controller keeps working beside the keys: TrueKeys' own rule. No page for its buttons yet.
+host_pad = auto
+# The port's keyboard mode is switched off by port_mod.rs.
+vodka = off
+overlay_key = {free_mouse}
+log = =log
+map_pan_speed = 300
+map_click_slop = 30
+map_drag_invert = off
+map_wheel_invert = off
+write_watch = off
+wheel_ms = 120
+kind.0 = car
+kind.1 = plane
+kind.5 = heli
+kind.7 = motorbike
+kind.8 = bicycle
+kind.9 = boat
+
+[native]
+{jump} = JUMP
+{crouch} = DUCK
+{dive} = DIVE
+{rest} = DYNAMIC_REST_SCENARIO
+{sprint} = SPRINT VEH_PUSHBIKE_SPRINT_ALT
+{enter_vehicle} = ENTER QUICK_SWAP_WEAPON PARACHUTE_DETACH
+{take_cover} = COVER
+{reload} = RELOAD MELEE_FIRE MELEE_FIRE_HOLD_ON MELEE_GRAPPLE MELEE_GRAPPLE_HOLD_ON MELEE_GRAPPLE_AUTO_GRAB MELEE_GRAPPLE_RELEASE
+{weapon_wheel} = OPEN_WHEEL_MENU ID_34B
+{throw} = QUICK_THROW QUICK_THROW_AIM
+{detonate} = DETONATE
+{ping} = PING
+{phone} = PHONE
+{radar} = SELECT_RADAR_MODE MAINTAIN_RADAR_MODE REVEAL_HUD
+{look_behind} = LOOK_BEHIND
+Slot1 = MAP
+{fire} = ATTACK DRAW_WEAPON PARACHUTE_ATTACK
+{aim} = AIM INTERACT_LOCKON MELEE_STRAFE
+{leave_vehicle} = VEH_EXIT
+{talk_from_vehicle} = INTERACT_LOCKON_VEH
+{vertical_flight} = VEH_FLY_VERTICAL_FLIGHT_MODE
+{horn} = VEH_HORN
+{headlights} = VEH_HEADLIGHT_NEXT VEH_SHUFFLE VEH_PUSHBIKE_BELL
+{duck_in_vehicle} = VEH_DUCK
+{handbrake} = VEH_HANDBRAKE VEH_HANDBRAKE_ALT VEH_PUSHBIKE_JUMP
+{boost} = VEH_CAR_BOOST
+{fire_from_vehicle} = VEH_ATTACK VEH_CAR_ATTACK VEH_PASSENGER_ATTACK VEH_FLY_ATTACK VEH_PLANE_ATTACK VEH_BOAT_ATTACK VEH_ARTICULATED_ARM_ATTACHMENT
+{aim_from_vehicle} = VEH_AIM VEH_CAR_AIM VEH_PASSENGER_AIM VEH_BOAT_AIM VEH_PLANE_AIM
+{accelerate} = VEH_BOAT_ACCELERATE VEH_OAR_DRIVEN_BOAT_ACCELERATE
+{throttle_up} = VEH_FLY_THROTTLE_UP VEH_PLANE_THROTTLE_UP
+{brake} = VEH_BRAKE VEH_CAR_BRAKE VEH_BOAT_BRAKE VEH_PUSHBIKE_FRONT_BRAKE
+{throttle_down} = VEH_FLY_THROTTLE_DOWN VEH_PLANE_THROTTLE_DOWN
+{rear_brake} = VEH_PUSHBIKE_REAR_BRAKE
+{special_ability} = SPECIAL_ABILITY
+F14 = SPECIAL_ABILITY
+F16 = SWITCH_SHOULDER
+F17 = SNIPER_ZOOM_IN_SECONDARY
+F18 = SNIPER_ZOOM_OUT_SECONDARY
+F19 = ACCURATE_AIM
+F20 = NEXT_CAMERA
+{pick_up} = PICKUP
+{interact} = CONTEXT TALK
+{loot} = CONTEXT_Y LOOT INTERACT_LOCKON_Y DYNAMIC_SCENARIO
+F23 = MELEE_ATTACK MELEE_ATTACK_HOLD_ON MELEE_ATTACK_LIGHT MELEE_ATTACK_HEAVY MELEE_ATTACK_COMBO MELEE_GRAPPLE_ATTACK MELEE_GRAPPLE_ATTACK_HOLD_ON MELEE_GRAPPLE_ATTACK_LIGHT MELEE_GRAPPLE_ATTACK_HEAVY
+{move_forward} = GAME_MENU_STICK_UP FRONTEND_NAV_UP
+{move_backward} = GAME_MENU_STICK_DOWN FRONTEND_NAV_DOWN
+{move_left} = GAME_MENU_STICK_LEFT FRONTEND_NAV_LEFT SHOP_MENU_STICK_LEFT SHOP_MENU_LEFT
+{move_right} = GAME_MENU_STICK_RIGHT FRONTEND_NAV_RIGHT SHOP_MENU_STICK_RIGHT SHOP_MENU_RIGHT
+{turn_left_in_air} = VEH_FLY_YAW_LEFT VEH_PLANE_YAW_LEFT PARACHUTE_BRAKE_LEFT
+{turn_right_in_air} = VEH_FLY_YAW_RIGHT VEH_PLANE_YAW_RIGHT PARACHUTE_BRAKE_RIGHT
+{target_left} = VEH_FLY_SELECT_TARGET_LEFT
+{target_right} = VEH_FLY_SELECT_TARGET_RIGHT
+{hit_from_vehicle} = VEHICLE_MELEE VEH_RELOAD
+{pause} = FRONTEND_PAUSE
+{menu_confirm} = FRONTEND_ACCEPT GAME_MENU_ACCEPT FRONTEND_RDOWN SKIP_CUTSCENE
+{menu_back} = FRONTEND_CANCEL GAME_MENU_CANCEL FRONTEND_RRIGHT
+# The tab keys: on keys nobody has, which only [tabs] presses. (And the weapon wheel's key F13: the game
+# keeps the wheel open only while the previous-tab action is held too.)
+F13 = FRONTEND_LB GAME_MENU_TAB_LEFT
+F21 = FRONTEND_RB GAME_MENU_TAB_RIGHT
+{menu_option} = FRONTEND_X FRONTEND_RLEFT GAME_MENU_OPTION
+{menu_delete} = FRONTEND_DELETE
+# foot
+{weapon_wheel} = PREV_CAMERA TOGGLE_HOLSTER OPEN_VEHICLE_TRUNK_MENU EMOTE_GROUP_LINK PARACHUTE_TOGGLE_HOLSTER QUICK_EQUIP_ITEM SCRIPT_LB DANCE_MOVE_D
+{weapon_wheel} = MINIGAME_PUZZLE_LB MINIGAME_ARCADE_BEAT_EM_UP_PICKUP MINIGAME_ARCADE_BEAT_EM_UP_DROP MINIGAME_ARCADE_HUNTER_WEAPON_PREV MINIGAME_ARCADE_TWINSHOOTER_WEAPON_NEXT INTERACT_LOCKON_STUDY_BINOCULARS_ALT POI_CYCLE_PREV
+{loot} = SWITCH_CAMERA IGNITE THROWABLE_INCREASE_THROW_SPEED INTERACT_LOCKON_ROB EMOTE_DANCE LOOT2 MINIGAME_FISHING_QUICK_EQUIP
+{loot} = ID_2A5 ID_2A8 ID_2B6 ID_2B8 SCRIPT_RUP MINIGAME_BARBECUE_FLOURISH MINIGAME_POOL_RESET_SPIN RACE_QUIT
+{loot} = ROBBERY_INSPECT
+{interact} = OPEN_PHOTO_MODE SHOW_SWITCH_CHARACTER TAG_TARGET SWITCH_FIRING_MODE WEAPON_SPECIAL_TWO QUICK_USE_ITEM SPORTS_DETAIL_SIGHT_ALT_POS SCRIPT_PAD_RIGHT
+{interact} = OPEN_POCKET_MENU ID_2D3 ACTIVITY_SHOW_SCOREBOARD
+{prompt_confirm} = SKIP_SEQUENCE COVER_TRANSITION THROWABLE_DECREASE_THROW_SPEED CONTEXT_A MELEE_BLOCK MELEE_COUNTER PARACHUTE_DEPLOY PARACHUTE_SMOKE
+{prompt_confirm} = EMOTE_COMM DROP PICKUP_CARRIABLE PICKUP_CARRIABLE2 REVIVE LOOT3 CATCH CATCH_HOLD
+{prompt_confirm} = MINIGAME_FISHING_KEEP_FISH MINIGAME_FISHING_MANUAL_REEL_OUT_MODIFER ID_2A6 ID_2A9 ID_2AA ID_2B0 ID_2B3 SCRIPT_RDOWN
+{prompt_confirm} = DIVE_ASCEND MINIGAME_ARCADE_BEAT_EM_UP_DEFEND MINIGAME_BARBECUE_FLIP MINIGAME_POOL_SET_CUE_BALL_POSITION MINIGAME_ACTION BUDDY_WEAPON_HANDOVER MINIGAME_ARCADE_SURVIVOR_PICKUP CONTEXT_ACTION_ALT
+{take_cover} = SWITCH_CHARACTER CONCEAL_WEAPON SPECIAL_ABILITY_ACTION COVER_AIM WEAPON_SUB_ACTION OPEN_EMOTE_WHEEL
+{take_cover} = SURRENDER INTERACT_LOCKON_TARGET_INFO INTERACT_LOCKON_STUDY_BINOCULARS INTERACT_MIDDLE_FINGER SPORTS_ALTERNATE_ATTACK ID_2B4 ID_2B5
+{take_cover} = SCRIPT_RB ID_2D1 MINIGAME_PUZZLE_RB MINIGAME_ARCADE_HUNTER_WEAPON_NEXT MINIGAME_ARCADE_TWINSHOOTER_RELOAD POI_CYCLE_NEXT PROMPT_PAGE_NEXT
+Slot1 = MULTIPLAYER_INFO PLAYER_TASKLOG REGULAR_RADAR ID_2AF SCRIPT_SELECT MINIGAME_ARCADE_PAUSE RACE_RESPAWN
+{aim} = VIEWFINDER_ENTER CONTEXT_LT EMOTE_ACTION MINIGAME_FISHING_LEAN_LEFT ID_2AC ID_2B2 SCRIPT_LT
+{aim} = SCRIPTED_FLY_ZUP DANCE_STRAFE MINIGAME_PUZZLE_LT MINIGAME_LEFT_ACTION MINIGAME_ARCADE_HUNTER_RELOAD MINIGAME_ARCADE_TWINSHOOTER_POWER AMBIENT_INFO_INSPECT
+{fire} = VIEWFINDER_TAKE_PHOTO INSPECT_ZOOM ITEM_INSPECT_ZOOM TOGGLE_HAND_HOLD CONTEXT_RT MINIGAME_FISHING_HOOK
+{fire} = MINIGAME_FISHING_LEAN_RIGHT ID_2B1 SCRIPT_RT SCRIPTED_FLY_ZDOWN DANCE DANCE_MOVE_B MINIGAME_PUZZLE_RT MINIGAME_USE_WRENCH
+{fire} = MINIGAME_RIGHT_ACTION MINIGAME_ARCADE_HUNTER_SHOOT MINIGAME_POOL_SET_POWER AMBIENT_INFO_INSPECT_ZOOM
+~foot Up = PHONE_RESPOND PHONE_CAMERA_TAP TOGGLE_WEAPON_SCOPE WEAPON_SPECIAL INTERACT_OPTION1 SPORTS_DETAIL_SIGHT SCRIPT_PAD_UP
+{look_behind} = AMBIENT_INSPECT PING_SP FOCUS_CAM FOCUS_CAM_HOLD CINEMATIC_CAM_HOLD CINEMATIC_CAM_CHANGE_SHOT LOCKPICK_R3 STUNT_JUMP_CANCEL_CINEMATIC_CAMERA
+{look_behind} = INTERACT_LOCKON_NEG_ALTERNATE CONSUMABLE_INFO_CARD SCRIPT_RS MINIGAME_USE_PLUNGER
+{prompt_cancel} = PING_REMOVE_OBJECTIVE DROP_AMMO THROWABLE_TOGGLE_OVER_UNDER THROWABLE_ACTION CONTEXT_B CONTEXT_ACTION MELEE_GRAPPLE_TURN QUIT
+{prompt_cancel} = INTERACT_LOCKON_A INTERACT_LOCKON_TRACK_ANIMAL EMOTE_TAUNT INTERACT_HIT_CARRIABLE MINIGAME_QUIT MINIGAME_FISHING_RESET_CAST MINIGAME_FISHING_RELEASE_FISH SCRIPT_RRIGHT
+{prompt_cancel} = DANCE_MOVE_E MINIGAME_BARBECUE_SERVE LADDER_SLIDE ROBBERY_INSPECT_EXIT
+~foot Left = ITEM_HAND_SWAP CONTEXT_SECONDARY PLAYER_MENU QUICK_USE_ITEM_ALT SPORTS_DETAIL_SIGHT_ALT_NEG SCRIPT_PAD_LEFT ID_2D2
+~foot Left = WEAPON_SPECIAL_THREE WEAPON_HOMING_NEW_TARGET SCOPED_DETONATE ON_FOOT_NEXT_RADIO ON_FOOT_RADIO_ON_OFF
+~foot Down = DROP_WEAPON CINEMATIC_CAM_EXIT INTERACT_OPTION2 SCRIPT_PAD_DOWN
+{prompt_option} = THROW_CANCEL CONTEXT_X
+{prompt_option} = STUNT_JUMP_RETRY STUNT_JUMP_AUTO_START EMOTE_GREET MINIGAME_RETRY MINIGAME_FISHING_MANUAL_REEL_IN MINIGAME_FISHING_CHANGE_LURE
+{prompt_option} = ID_2A7 ID_2AB ID_2B7 SCRIPT_RLEFT DANCE_TOGGLE_INTIMATE DANCE_FLOURISH DANCE_MOVE_C MINIGAME_BARBECUE_PRESS
+{prompt_option} = SHOVE
+{pause} = CINEMATIC_CAM
+{crouch} = LOCKPICK_L3 SCRIPT_LS DANCE_LOCK_STATE DANCE_MOVE_A MINIGAME_ARCADE_SURVIVOR_SPRINT MINIGAME_ARCADE_SURVIVOR_MEDKIT
+# vehicle
+{hit_from_vehicle} = VEHICLE_CALLOUT VEH_TRANSITION VEH_SMASH_WINDOW VEH_DOCK VEH_UNDOCK VEH_BOAT_STRAFE VEH_BOAT_STRAFE_LEFT VEH_COUNTER_JACKING
+{hit_from_vehicle} = VEH_WHEELCHAIR_HANDBRAKE VEH_ARTICULATED_ARM_STICK
+{weapon_wheel} = VEH_TOGGLE_HOLSTER
+{duck_in_vehicle} = VEH_AUTODRIVE_TOGGLE VEH_DETACH VEH_SLIM_JIM_ABORT VEH_ABORT VEH_PUBLIC_TRANSPORT_EMERGENCY_STOP_ON_DOOR VEH_BOAT_STRAFE_RIGHT
+~drive Right = VEH_ROOF VEH_GRAPPLING_HOOK VEH_TOGGLE_HOOK_ATTACH VEH_TRAIN_DECOUPLE VEH_INDICATOR_RIGHT VEH_HEADLIGHT
+{handbrake} = VEH_JUMP VEH_TRAVERSAL VEH_DROP_PROJECTILE VEH_HELI_STRAFE VEH_OAR_DRIVEN_BOAT_SPRINT VEH_WHEELCHAIR_ACCELERATE
+~drive Left = VEH_TOGGLE_EXTERIOR VEH_DRIVE_ASSIST VEH_RADIO_ON_OFF VEH_INDICATOR_LEFT
+{special_move} = VEH_QUICK_ABILITY_TAP VEH_QUICK_ABILITY_HOLD VEH_QUICK_ABILITY_HOLD_DELAYED VEH_QUICK_ABILITY_HOLD_TRIGGER
+{leave_vehicle} = VEH_RAPPEL VEH_PUBLIC_TRANSPORT_PRY_OPEN_ON_DOOR
+{accelerate} = VEH_UNDOCK_FROM_ACCELERATE
+{brake} = VEH_UNDOCK_FROM_REVERSE
+Slot1 = VEHICLE_RESET
+# menu
+Left = FRONTEND_LEFT FRONTEND_LEADERBOARD FRONTEND_MAP_NAV_LEFT GAME_MENU_LEFT GAME_MENU_DECREASE_AMOUNT GAME_MENU_DECREASE_SLIDER DOCUMENT_PAGE_NEXT
+Left = MAP_MENU_LEFT GAME_MENU_LEFT_ALT
+Right = FRONTEND_RIGHT FRONTEND_MAP_NAV_RIGHT GAME_MENU_RIGHT GAME_MENU_INCREASE_AMOUNT GAME_MENU_INCREASE_SLIDER DOCUMENT_PAGE_PREV MAP_MENU_RIGHT
+Right = SHOP_SELL GAME_MENU_RIGHT_ALT HUD_CARD_NEXT
+Down = FRONTEND_DOWN FRONTEND_MAP_NAV_DOWN GAME_MENU_DOWN GAME_MENU_DOWN_ALT
+Up = FRONTEND_UP FRONTEND_MAP_NAV_UP GAME_MENU_UP GAME_MENU_UP_ALT
+{menu_extra} = FRONTEND_RUP FRONTEND_Y GAME_MENU_EXTRA_OPTION MAP_MENU_EXTRA_OPTION MAP_POI POI_CARD_CONTEXTUAL SHOP_BUY FEED_MESSAGE_Y
+PageUp = FRONTEND_LT GAME_MENU_TAB_LEFT_SECONDARY
+PageDown = FRONTEND_RT GAME_MENU_TAB_RIGHT_SECONDARY SHOP_CHANGE_CURRENCY
+{menu_left_stick} = FRONTEND_LS GAME_MENU_LS MAP_MENU_LS
+{menu_right_stick} = FRONTEND_RS GAME_MENU_RS MAP_MENU_RS HUD_STATS_PAGE_NEXT
+Slot1 = FRONTEND_SOCIAL_CLUB FRONTEND_SELECT GAME_MENU_SELECT MAP_MENU_SELECT FEED_INTERACT
+F21 = FRONTEND_SOCIAL_CLUB_SECONDARY GAME_MENU_TAB_RIGHT_ALT
+{menu_option} = FRONTEND_PHOTO_MODE MAP_MENU_OPTION SHOP_SPECIAL FEED_MESSAGE_X POI_CARD_SWAP
+F13 = GAME_MENU_TAB_LEFT_ALT
+{menu_confirm} = MAP_MENU_ACCEPT FEED_MESSAGE_ACCEPT PHONE_NOTIFICATION_ACCEPT
+{menu_back} = MAP_MENU_CANCEL SHOP_BOUNTY FEED_MESSAGE_BACK PHONE_NOTIFICATION_REJECT
+{pause} = FEED_MESSAGE_START
+# wheel
+E = RADIAL_MENU_SLOT_NAV_NEXT HUD_QUICK_SELECT_AUDIO_TRACK_SKIP
+Q = RADIAL_MENU_SLOT_NAV_PREV HUD_QUICK_SELECT_AUDIO_TRACK_REVERSE
+F = RADIAL_MENU_SHORTCUT_RUP HUD_QUICK_SELECT_AUDIO_VOLUME_CYCLE
+Mouse1 = RADIAL_MENU_SHORTCUT_RDOWN HUD_QUICK_SELECT_ENTER_MODIFY_MODE HUD_QUICK_SELECT_CHANGE_AMMO
+R = RADIAL_MENU_SHORTCUT_RLEFT HUD_QUICK_SELECT_STOW_TARGET
+LCtrl = RADIAL_MENU_SHORTCUT_RRIGHT HUD_QUICK_SELECT_QUICK_USE_RRIGHT HUD_QUICK_SELECT_EXIT_MODIFY_MODE HUD_QUICK_SELECT_DROP_TARGET HUD_QUICK_SELECT_DROP_TARGET_LOOT
+Mouse2 = HUD_QUICK_SELECT_AUDIO_VOLUME_INCREASE
+Up = HUD_QUICK_SELECT_TOGGLE_FLASHLIGHT HUD_QUICK_SELECT_AUDIO_UP
+LShift = HUD_QUICK_SELECT_TOGGLE_STATS
+Left = HUD_QUICK_SELECT_TRAY_LEFT
+Right = HUD_QUICK_SELECT_TRAY_RIGHT
+Down = HUD_QUICK_SELECT_AUDIO_DOWN
+C = HUD_QUICK_SELECT_AUDIO_PLAY_PAUSE HUD_QUICK_SELECT_TOGGLE_STATS_ALT
+{weapon_wheel} = HUD_QUICK_SELECT_AUDIO_VOLUME_DECREASE
+
+[mouse]
+camera = native
+sensitivity = =mouse_speed
+aim_sensitivity = =aiming_speed
+vehicle_sensitivity = =driving_speed
+invert_y = =invert_up_and_down
+zoom_scale = true
+wheel_sensitivity = 1.0
+vertical_sensitivity = 1.0
+no_coast = false
+vehicle_auto_center = =camera_behind_vehicle
+menu_hover = true
+pause_store = =store_in_pause_menu
+pause_help = =help_in_pause_menu
+menu_click_on_item = true
+menu_cursor = true
+confine_cursor = true
+menu_pointer_speed = 1.0
+phone_navigation_sensitivity = 0
+
+[groups]
+# What each pad input drives in the game. "@A" sends the same actions as pressing A on the pad,
+# as game actions.
+@A = JUMP MELEE_BLOCK FRONTEND_ACCEPT FRONTEND_RDOWN PARACHUTE_DEPLOY GAME_MENU_ACCEPT SKIP_CUTSCENE DROP MELEE_COUNTER DIVE_ASCEND CONTEXT_A COVER_TRANSITION VEH_TRAVERSAL INTERACT_LOCKON_POS INTERACT_POS PICKUP_CARRIABLE PICKUP_CARRIABLE2 REVIVE LOOT3 CATCH CATCH_HOLD MINIGAME_ACTION CONTEXT_ACTION_ALT
+@B = CONTEXT_B CONTEXT_ACTION DUCK FRONTEND_CANCEL GAME_MENU_CANCEL FRONTEND_RRIGHT DYNAMIC_REST_SCENARIO PING_REMOVE_OBJECTIVE DROP_AMMO THROWABLE_TOGGLE_OVER_UNDER THROWABLE_ACTION INTERACT_LOCKON_A INTERACT_LOCKON_TRACK_ANIMAL INTERACT_HIT_CARRIABLE MINIGAME_QUIT LADDER_SLIDE ROBBERY_INSPECT_EXIT VEH_DETACH VEH_SLIM_JIM_ABORT VEH_PUBLIC_TRANSPORT_EMERGENCY_STOP_ON_DOOR
+@X = RELOAD MELEE_ATTACK MELEE_ATTACK_HOLD_ON MELEE_ATTACK_HEAVY MELEE_ATTACK_COMBO CONTEXT_X NEXT_CAMERA THROW_CANCEL SHOVE FRONTEND_X FRONTEND_RLEFT FRONTEND_DELETE GAME_MENU_OPTION INTERACT_LOCKON_NEG INTERACT_NEG SHOP_SPECIAL VEHICLE_CALLOUT VEH_TRANSITION VEH_SMASH_WINDOW VEH_COUNTER_JACKING STUNT_JUMP_RETRY STUNT_JUMP_AUTO_START DANCE_FLOURISH
+@Y = ENTER VEH_EXIT CONTEXT_Y LOOT LOOT2 SHOP_BUY INTERACT_LOCKON_Y INTERACT_LOCKON_ROB MAP_POI GAME_MENU_EXTRA_OPTION FRONTEND_Y FRONTEND_RUP SWITCH_CAMERA QUICK_SWAP_WEAPON IGNITE DYNAMIC_SCENARIO ROBBERY_INSPECT RACE_QUIT
+@LB = OPEN_WHEEL_MENU PICKUP PREV_CAMERA OPEN_VEHICLE_TRUNK_MENU CINEMATIC_CAM_EXIT FRONTEND_LB GAME_MENU_TAB_LEFT INTERACT_LOCKON_STUDY_BINOCULARS_ALT POI_CYCLE_PREV
+@RB = COVER FRONTEND_RB GAME_MENU_TAB_RIGHT SWITCH_CHARACTER CONCEAL_WEAPON SPECIAL_ABILITY_ACTION QUICK_THROW_AIM SURRENDER INTERACT_LOCKON_TARGET_INFO INTERACT_LOCKON_STUDY_BINOCULARS INTERACT_MIDDLE_FINGER POI_CYCLE_NEXT
+@LS = SPRINT FRONTEND_LS
+@RS = LOOK_BEHIND PING PING_SP CINEMATIC_CAM_HOLD CINEMATIC_CAM_CHANGE_SHOT FOCUS_CAM_HOLD CONSUMABLE_INFO_CARD STUNT_JUMP_CANCEL_CINEMATIC_CAMERA
+@UP = FRONTEND_UP TOGGLE_WEAPON_SCOPE PHONE_CAMERA_TAP SNIPER_ZOOM_IN_SECONDARY WEAPON_SPECIAL INTERACT_OPTION1 SPORTS_DETAIL_SIGHT GAME_MENU_UP FRONTEND_NAV_UP FRONTEND_MAP_NAV_UP
+@DOWN = FRONTEND_DOWN SELECT_RADAR_MODE MAINTAIN_RADAR_MODE SNIPER_ZOOM_OUT_SECONDARY DROP_WEAPON CINEMATIC_CAM_EXIT INTERACT_OPTION2 GAME_MENU_DOWN FRONTEND_NAV_DOWN FRONTEND_MAP_NAV_DOWN
+@LEFT = FRONTEND_LEFT SWITCH_SHOULDER CONTEXT_SECONDARY PLAYER_MENU FRONTEND_LEADERBOARD QUICK_USE_ITEM_ALT WEAPON_SPECIAL_THREE SCOPED_DETONATE SPORTS_DETAIL_SIGHT_ALT_NEG GAME_MENU_LEFT FRONTEND_NAV_LEFT FRONTEND_MAP_NAV_LEFT VEH_SHUFFLE VEH_DRIVE_ASSIST WEAPON_HOMING_NEW_TARGET
+@RIGHT = FRONTEND_RIGHT TALK CONTEXT DETONATE OPEN_POCKET_MENU QUICK_USE_ITEM OPEN_PHOTO_MODE SWITCH_FIRING_MODE SHOP_SELL HUD_CARD_NEXT WEAPON_SPECIAL_TWO SHOW_SWITCH_CHARACTER SPORTS_DETAIL_SIGHT_ALT_POS GAME_MENU_RIGHT FRONTEND_NAV_RIGHT FRONTEND_MAP_NAV_RIGHT VEH_HEADLIGHT VEH_INDICATOR_RIGHT VEH_ROOF
+@LT = AIM INTERACT_LOCKON MELEE_STRAFE CONTEXT_LT FRONTEND_LT GAME_MENU_TAB_LEFT_SECONDARY AMBIENT_INFO_INSPECT EMOTE_ACTION VEH_BRAKE VEH_CAR_BRAKE VEH_BOAT_BRAKE VEH_PUSHBIKE_FRONT_BRAKE VEH_FLY_THROTTLE_DOWN VEH_PLANE_THROTTLE_DOWN VEH_PASSENGER_AIM VEH_UNDOCK_FROM_REVERSE SCRIPTED_FLY_ZUP
+@RT = ATTACK DRAW_WEAPON MELEE_FIRE MELEE_FIRE_HOLD_ON MELEE_GRAPPLE MELEE_GRAPPLE_HOLD_ON MELEE_GRAPPLE_AUTO_GRAB TOGGLE_HAND_HOLD CONTEXT_RT INSPECT_ZOOM FRONTEND_RT GAME_MENU_TAB_RIGHT_SECONDARY AMBIENT_INFO_INSPECT_ZOOM VEH_ACCELERATE VEH_CAR_ACCELERATE VEH_BOAT_ACCELERATE VEH_OAR_DRIVEN_BOAT_ACCELERATE VEH_PUSHBIKE_PEDAL_ALT VEH_FLY_THROTTLE_UP VEH_PLANE_THROTTLE_UP VEH_PASSENGER_ATTACK VEH_UNDOCK_FROM_ACCELERATE SCRIPTED_FLY_ZDOWN
+# Left stick directions (game axes: up = -1 on *_UD; *_ONLY are 0..1). MINIGAME_* / INSPECT_*: the
+# on-screen W A S D prompts (moving an object, inspecting an item). VEH_MOVE_UD on foot: the control
+# lift's W / S prompt (it asks for the vehicle stick's up / down). MINIGAME_FISHING_LEFT_AXIS_X / _Y:
+# the A / D "Control" prompt while a hooked fish is reeled in.
+@LS_UP = PARACHUTE_PITCH_UD*-1 PARACHUTE_PITCH_UP_ONLY LOCKPICK_LEFT_UD*-1 MOVE_UD*-1 MOVE_UP_ONLY SCRIPT_LEFT_AXIS_Y*-1 FRONTEND_AXIS_Y*-1 SPORTS_LEFT_AXIS_Y*-1 FRONTEND_NAV_UP GAME_MENU_STICK_UP SCRIPTED_FLY_UD*-1 MINIGAME_MOVE_UD*-1 MINIGAME_ROTATE_LEFT_STICK_Y*-1 INSPECT_UD*-1 VEH_MOVE_UD*-1 GAME_MENU_LEFT_AXIS_Y*-1 MINIGAME_FISHING_LEFT_AXIS_Y*-1
+@LS_DOWN = PARACHUTE_PITCH_UD PARACHUTE_PITCH_DOWN_ONLY LOCKPICK_LEFT_UD MOVE_UD MOVE_DOWN_ONLY SCRIPT_LEFT_AXIS_Y FRONTEND_AXIS_Y SPORTS_LEFT_AXIS_Y FRONTEND_NAV_DOWN GAME_MENU_STICK_DOWN SCRIPTED_FLY_UD MINIGAME_MOVE_UD MINIGAME_ROTATE_LEFT_STICK_Y INSPECT_UD VEH_MOVE_UD GAME_MENU_LEFT_AXIS_Y MINIGAME_FISHING_LEFT_AXIS_Y
+@LS_LEFT = PARACHUTE_TURN_LR*-1 PARACHUTE_TURN_LEFT_ONLY LOCKPICK_LEFT_LR*-1 MOVE_LR*-1 MOVE_LEFT_ONLY SCRIPT_LEFT_AXIS_X*-1 FRONTEND_AXIS_X*-1 SPORTS_LEFT_AXIS_X*-1 FRONTEND_NAV_LEFT GAME_MENU_STICK_LEFT SCRIPTED_FLY_LR*-1 MINIGAME_MOVE_LR*-1 MINIGAME_ROTATE_LEFT_STICK_X*-1 INSPECT_LR*-1 MINIGAME_FISHING_LEFT_AXIS_X*-1
+@LS_RIGHT = PARACHUTE_TURN_LR PARACHUTE_TURN_RIGHT_ONLY LOCKPICK_LEFT_LR MOVE_LR MOVE_RIGHT_ONLY SCRIPT_LEFT_AXIS_X FRONTEND_AXIS_X SPORTS_LEFT_AXIS_X FRONTEND_NAV_RIGHT GAME_MENU_STICK_RIGHT SCRIPTED_FLY_LR MINIGAME_MOVE_LR MINIGAME_ROTATE_LEFT_STICK_X INSPECT_LR MINIGAME_FISHING_LEFT_AXIS_X
+# Vehicle steering / pitch (the same stick, vehicle actions).
+@STEER_LEFT = LOCKPICK_LEFT_LR*-1 VEH_MOVE_LR*-1 VEH_MOVE_LEFT_ONLY VEH_CAR_TURN_LR*-1 VEH_CAR_TURN_LEFT_ONLY VEH_BOAT_TURN_LR*-1 MOVE_LR*-1 MOVE_LEFT_ONLY
+@STEER_RIGHT = LOCKPICK_LEFT_LR VEH_MOVE_LR VEH_MOVE_RIGHT_ONLY VEH_CAR_TURN_LR VEH_CAR_TURN_RIGHT_ONLY VEH_BOAT_TURN_LR MOVE_LR MOVE_RIGHT_ONLY
+@LEAN_FORWARD = VEH_MOVE_UD*-1 VEH_MOVE_UP_ONLY MOVE_UD*-1 MOVE_UP_ONLY
+@LEAN_BACK = VEH_MOVE_UD VEH_MOVE_DOWN_ONLY MOVE_UD MOVE_DOWN_ONLY
+@PITCH_DOWN = VEH_FLY_PITCH_UD*-1 VEH_FLY_PITCH_DOWN_ONLY VEH_PLANE_PITCH_UD*-1 VEH_PLANE_PITCH_DOWN_ONLY VEH_MOVE_UD*-1 MOVE_UD*-1
+@PITCH_UP = VEH_FLY_PITCH_UD VEH_FLY_PITCH_UP_ONLY VEH_PLANE_PITCH_UD VEH_PLANE_PITCH_UP_ONLY VEH_MOVE_UD MOVE_UD
+@ROLL_LEFT = VEH_FLY_ROLL_LR*-1 VEH_FLY_ROLL_LEFT_ONLY VEH_PLANE_ROLL_LR*-1 VEH_PLANE_ROLL_LEFT_ONLY VEH_MOVE_LR*-1 MOVE_LR*-1
+@ROLL_RIGHT = VEH_FLY_ROLL_LR VEH_FLY_ROLL_RIGHT_ONLY VEH_PLANE_ROLL_LR VEH_PLANE_ROLL_RIGHT_ONLY VEH_MOVE_LR MOVE_LR
+# Menu-safe parts of A / B (nothing that jumps or crouches).
+@ACCEPT = FRONTEND_ACCEPT GAME_MENU_ACCEPT FRONTEND_RDOWN SKIP_CUTSCENE
+@BACK = FRONTEND_CANCEL GAME_MENU_CANCEL FRONTEND_RRIGHT CELLPHONE_CANCEL
+
+[common]
+{weapon_wheel} = key:F13
+{special_ability} = key:F14
+{special_ability_2} = key:F14
+{camera_view} = key:F20
+{map} = key:Slot1
+{look_up} = pad:RS_UP
+{look_down} = pad:RS_DOWN
+{look_left} = pad:RS_LEFT
+{look_right} = pad:RS_RIGHT
+
+[foot]
+{move_forward} = @LS_UP
+{move_backward} = @LS_DOWN
+{move_left} = @LS_LEFT GAME_MENU_LEFT_AXIS_X*-1
+{move_right} = @LS_RIGHT GAME_MENU_LEFT_AXIS_X
+{holster} = tap:key:{weapon_wheel}
+{reload} = key:F23
+{greet} = INTERACT_LOCKON_POS INTERACT_POS
+{greet_2} = INTERACT_LOCKON_POS INTERACT_POS
+{insult} = INTERACT_LOCKON_NEG INTERACT_NEG
+{insult_2} = INTERACT_LOCKON_NEG INTERACT_NEG
+{previous_weapon} = weapon:prev
+{next_weapon} = weapon:next
+1 = weapon:1
+2 = weapon:2
+3 = weapon:3
+4 = weapon:4
+5 = weapon:5
+6 = weapon:6
+7 = weapon:7
+8 = weapon:8
+9 = weapon:9
+~foot Left = key:F15 layer:radio
+
+[aim : -]
+{move_left} = @LS_LEFT MINIGAME_POOL_ADJUST_AIM_LR*-0.35
+{move_right} = @LS_RIGHT MINIGAME_POOL_ADJUST_AIM_LR*0.35
+WheelUp = key:F17 tap:key:F19
+WheelDown = key:F18
+{aim_down_sight} = key:F19
+{switch_shoulder} = key:F16
+
+[melee : -]
+{fire} = key:F23
+
+[pool_ball : -]
+{move_forward} = MINIGAME_POOL_REPOSITION_CUE_BALL_UD*-1 MINIGAME_POOL_REPOSITION_CUE_BALL_LR*0.01
+{move_backward} = MINIGAME_POOL_REPOSITION_CUE_BALL_UD MINIGAME_POOL_REPOSITION_CUE_BALL_LR*0.01
+{move_left} = MINIGAME_POOL_REPOSITION_CUE_BALL_LR*-1 MINIGAME_POOL_REPOSITION_CUE_BALL_UD*0.01
+{move_right} = MINIGAME_POOL_REPOSITION_CUE_BALL_LR MINIGAME_POOL_REPOSITION_CUE_BALL_UD*0.01
+
+[pool_cue : -]
+!{move_forward} =
+!{move_backward} =
+!{move_left} =
+!{move_right} =
+
+# Weapons | Items on top of the wheel are tabs: the tab keys change them (the game has one action for both
+# ways). What lies in a slot goes by the mouse wheel. How a worn item is worn: the arrow keys, natively.
+[wheel : -]
+{menu_next_tab} = tap:HUD_QUICK_SELECT_NEXT_WHEEL
+{menu_previous_tab} = tap:HUD_QUICK_SELECT_NEXT_WHEEL
+Mouse1 = tap:HUD_QUICK_SELECT_QUICK_USE_RDOWN HUD_QUICK_SELECT_ENTER_MODIFY_MODE
+R = tap:HUD_QUICK_SELECT_QUICK_USE_PRIMARY tap:HUD_QUICK_SELECT_TOGGLE_SUPPRESSOR
+F = tap:HUD_QUICK_SELECT_QUICK_USE_SECONDARY
+Mouse2 = tap:HUD_QUICK_SELECT_NEXT_WHEEL
+WheelUp = tap:HUD_QUICK_SELECT_PREV_ITEM
+WheelDown = tap:HUD_QUICK_SELECT_NEXT_ITEM
+
+[vehicle]
+{accelerate} = LOCKPICK_LEFT_UD*-1 VEH_ACCELERATE*level VEH_CAR_ACCELERATE*level
+{brake} = LOCKPICK_LEFT_UD
+{steer_left} = @STEER_LEFT
+{steer_right} = @STEER_RIGHT
+{lean_forward} = pad:LS_UP
+{lean_back} = pad:LS_DOWN
+WheelUp = VEH_SELECT_PREV_WEAPON
+WheelDown = VEH_SELECT_NEXT_WEAPON
+{radio} = toggle:key:F15 toggle:layer:radio
+~drive Left = key:F15 layer:radio
+{talk_from_vehicle} = key:{interact} layer:talk
+{previous_station} = tap(0-650):key:F15 tap(350-470):HUD_QUICK_SELECT_AUDIO_SELECTION_PREV
+{next_station} = tap(0-650):key:F15 tap(350-470):HUD_QUICK_SELECT_AUDIO_SELECTION_NEXT
+# The pad's A / X prompts while the game counts the player as in a car (Company Cars, the hospital
+# wheelchair, a taxi's driver): the handbrake and the duck key, as those buttons are in vehicles.
+{handbrake} = INTERACT_LOCKON_POS INTERACT_POS
+{duck_in_vehicle} = INTERACT_LOCKON_NEG INTERACT_NEG
+
+[radio : -]
+WheelUp = HUD_QUICK_SELECT_AUDIO_SELECTION_PREV
+WheelDown = HUD_QUICK_SELECT_AUDIO_SELECTION_NEXT
+Mouse1 = tap:HUD_QUICK_SELECT_QUICK_USE_RDOWN
+R = tap:HUD_QUICK_SELECT_QUICK_USE_PRIMARY
+Mouse2 = layer:radio_tabs
+
+[radio_episodes : -]
+WheelUp = tap:HUD_QUICK_SELECT_STICK_UP tap:HUD_QUICK_SELECT_RIGHT_AXIS_Y*-1
+WheelDown = tap:HUD_QUICK_SELECT_STICK_DOWN tap:HUD_QUICK_SELECT_RIGHT_AXIS_Y
+
+[talk : -]
+Mouse1 = tap:INTERACT_LOCKON_POS tap:INTERACT_POS
+Mouse2 = tap:INTERACT_LOCKON_NEG tap:INTERACT_NEG
+
+[radio_tabs : -]
+WheelUp = tap:HUD_QUICK_SELECT_STICK_UP tap:HUD_QUICK_SELECT_RIGHT_AXIS_Y*-1
+WheelDown = tap:HUD_QUICK_SELECT_STICK_DOWN tap:HUD_QUICK_SELECT_RIGHT_AXIS_Y
+
+[car : vehicle]
+-{lean_forward} = VEH_ARTICULATED_ARM_MOVE_UD*-1 VEH_MOVE_UD*-1
+-{lean_back} = VEH_ARTICULATED_ARM_MOVE_UD VEH_MOVE_UD
+
+[motorbike : vehicle]
+
+[bicycle : vehicle]
+-{accelerate} = VEH_PUSHBIKE_PEDAL VEH_PUSHBIKE_PEDAL_ALT
+!{rear_brake} = VEH_PUSHBIKE_REAR_BRAKE
+
+[boat : vehicle]
+-{steer_left} = LOCKPICK_LEFT_LR*-1 VEH_BOAT_TURN_LR*-1 VEH_BOAT_TURN_LEFT_ONLY VEH_MOVE_LR*-1
+-{steer_right} = LOCKPICK_LEFT_LR VEH_BOAT_TURN_LR VEH_BOAT_TURN_RIGHT_ONLY VEH_MOVE_LR
+
+[heli : vehicle]
+-{steer_left} =
+-{steer_right} =
+-{lean_forward} =
+-{lean_back} =
+!{turn_left_in_air} =
+!{turn_right_in_air} =
+!{pitch_forward} = @PITCH_DOWN
+!{pitch_back} = @PITCH_UP
+!{roll_left} = @ROLL_LEFT
+!{roll_right} = @ROLL_RIGHT
+!{landing_gear} = key:{horn}
+!WheelUp = VEH_FLY_SELECT_PREV_WEAPON
+!WheelDown = VEH_FLY_SELECT_NEXT_WEAPON
+
+[plane : vehicle]
+-{steer_left} =
+-{steer_right} =
+-{lean_forward} =
+-{lean_back} =
+!{turn_left_in_air} =
+!{turn_right_in_air} =
+!{pitch_forward} = @PITCH_DOWN
+!{pitch_back} = @PITCH_UP
+!{roll_left} = @ROLL_LEFT
+!{roll_right} = @ROLL_RIGHT
+!{landing_gear} = key:{horn}
+!WheelUp = VEH_FLY_SELECT_PREV_WEAPON
+!WheelDown = VEH_FLY_SELECT_NEXT_WEAPON
+
+[passenger : vehicle]
+-{steer_left} =
+-{steer_right} =
+-{lean_forward} =
+-{lean_back} =
+
+[menu : -]
+{map} = key:Slot1
+?esc_goes_back !!Esc = key:{menu_back}
+Mouse1 = key:{menu_confirm}
+Mouse2 = key:{menu_back}
+WheelUp = key:Up
+WheelDown = key:Down
+
+# Over [menu], and over the player's state in a shop or with the phone out, only while the game asks for both
+# tab actions (lib.rs TAB_PAIRS). Anywhere else these keys have their other jobs alone.
+[tabs : -]
+{menu_previous_tab} = key:F13
+{menu_next_tab} = key:F21
+
+# Over [menu] on the pages beside the map: Jason & Lucia, Brief, Progress and what opens from them. The game's
+# pause button does nothing there, so its keys go back a page, as menu_back does.
+[map_pages : -]
+{pause} = key:{menu_back}
+{pause_2} = key:{menu_back}
+
+# Over everything while the game asks a question with a key for yes and one for no ("Exit Photo Studio?"). Its
+# pause button does nothing there, so its keys say no.
+[question : -]
+{pause} = key:{menu_back}
+{pause_2} = key:{menu_back}
+
+# Over the player's state on a shop's page (a rack of clothes, a car shop): the arrow keys go through the row, as
+# the keys that walk do. They press those: with the actions alone (SHOP_MENU_LEFT, GAME_MENU_STICK_LEFT) a held key
+# takes one step, the game only goes on through the row while it has the key itself. Where they walk themselves, they
+# do nothing else there. The mouse as in [menu]; the left button takes only what is under the pointer (lib.rs).
+[shop : -]
+!!Left = key:{move_left}
+!!Right = key:{move_right}
+# The lists that run down the screen know Up and Down by themselves. Where those walk, one press goes two rows
+# without these lines.
+!!Up =
+!!Down =
+
+# Over [shop] on a page that shows one thing at a time (ammunition, menu.rs shows_one). It listens to the menus' own
+# Left and Right too, and the arrow keys have those already: with the walking key's beside them one press goes two steps.
+[shop_sides : -]
+!!Left =
+!!Right =
+
+# Over [shop] while its page has the pointer (lib.rs shop_here). Without it a click would take what is marked.
+[shop_page : -]
+Mouse1 = key:{menu_confirm}
+Mouse2 = key:{menu_back}
+WheelUp = key:Up
+WheelDown = key:Down
+
+# Over that where the list runs across the screen, as a rack of clothes does.
+[shop_row : -]
+WheelUp = key:{move_left}
+WheelDown = key:{move_right}
+
+# Over the player's state under an open parachute, while a key that brakes is down (lib.rs under_parachute): it does
+# nothing else then. On foot E also opens the game's choice of the character, and Q then takes the other one.
+[parachute : -]
+!!{turn_left_in_air} = PARACHUTE_BRAKE_LEFT
+!!{turn_right_in_air} = PARACHUTE_BRAKE_RIGHT
+{move_forward} = @LS_UP
+{move_backward} = @LS_DOWN
+{move_left} = @LS_LEFT
+{move_right} = @LS_RIGHT
+
+# Never on as a layer: the key that revs the engine in a car shop, where the accelerator's key moves
+# through the list (Config::menu_extra_alias, lib.rs rev_key).
+[shop_rev : -]
+Tab = key:{menu_extra}
+
+# The Photo Studio, over [menu]. Its script takes the walk actions for the camera's place and the look actions
+# for the light; the camera itself turns by the mouse as in the world (photo.rs).
+[photo : -]
+{move_forward} = MOVE_UD*-1 MOVE_UP_ONLY
+{move_backward} = MOVE_UD MOVE_DOWN_ONLY
+{move_left} = MOVE_LR*-1 MOVE_LEFT_ONLY
+{move_right} = MOVE_LR MOVE_RIGHT_ONLY
+{look_up} = LOOK_UD*-0.65
+{look_down} = LOOK_UD*0.65
+{look_left} = LOOK_LR*-0.65
+{look_right} = LOOK_LR*0.65
+WheelUp = GAME_MENU_TAB_RIGHT_SECONDARY
+WheelDown = GAME_MENU_TAB_LEFT_SECONDARY
+{pause} = key:{menu_back}
+{pause_2} = key:{menu_back}
+
+[map : -]
+!WheelUp =
+!WheelDown =
+Mouse3 = key:{menu_option}
+Mouse4 = key:F13
+Mouse5 = key:F21
