@@ -207,6 +207,7 @@ Store and Help are left out of the pause menu. `store_in_pause_menu=1` and `help
 ## Beside other mods
 
 - A mod with a window of its own, such as an editor, has the keys and the mouse while its window is in front. So has a mod that takes the keys for a window in the game's picture, such as FramedVI. You play on as soon as it is closed.
+- Use [FramedVI](https://github.com/jazzuui/FramedVI) 2.1.1 or newer. With 2.1.0, pressing P on an open photo can open its wallpaper window and the pause menu together, and neither can be closed again.
 - For a mod that draws its menu into the game's picture, press F6: the mouse is free, and the game gets no keys or clicks. Press F6 again to play on.
 - The port's pretend controller rests too. A mod that only listens to a controller hears nothing from your keyboard then; the keys a mod has itself still work.
 
