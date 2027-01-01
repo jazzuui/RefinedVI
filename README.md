@@ -14,7 +14,7 @@ It is made for keyboard and mouse. There are no controller settings.
 
 *Your keys in the pause menu, with my mod [Manage Mods](https://github.com/jazzuui/Game-Menus#manage-mods).*
 
-**Download: [RefinedVI 1.0.0](https://github.com/jazzuui/RefinedVI/releases/tag/v1.0.0)**
+**Download: [RefinedVI 1.0.1](https://github.com/jazzuui/RefinedVI/releases/tag/v1.0.1)**
 
 **Fluxer server:** [midnightswan.dev/fluxer](https://midnightswan.dev/fluxer), for questions, ideas and news.
 
@@ -24,7 +24,7 @@ It is made for keyboard and mouse. There are no controller settings.
 ## What you need
 
 - A legal copy of the game's files: GTA VI for Xbox, build 1.0.2.1.
-- Vodka Continued, which plays the game on PC. Tested with 1.1.3. From 1.1.4 on it has two renderers: choose Legacy. RefinedVI does not work with the Native one yet.
+- Vodka Continued, which plays the game on PC. Tested with 1.1.5. From 1.1.4 on it has two renderers: choose Legacy. RefinedVI does not work with the Native one yet.
 
 It needs neither VISE nor another mod.
 
@@ -32,7 +32,7 @@ It needs neither VISE nor another mod.
 
 ## Installing it
 
-1. Download [RefinedVI 1.0.0](https://github.com/jazzuui/RefinedVI/releases/tag/v1.0.0) and close the game.
+1. Download [RefinedVI 1.0.1](https://github.com/jazzuui/RefinedVI/releases/tag/v1.0.1) and close the game.
 2. Copy `RefinedVI.dll` from the zip's `mods` folder into the `mods` folder of Vodka Continued. With the Americas Launcher that is `%LOCALAPPDATA%\vodka-continued\mods` (paste it into File Explorer's address bar).
 3. Start the game. RefinedVI makes its folder `mods\RefinedVI` with your key file in it.
 
@@ -206,7 +206,7 @@ Store and Help are left out of the pause menu. `store_in_pause_menu=1` and `help
 
 ## Beside other mods
 
-- A mod with a window of its own, such as an editor, has the keys and the mouse while its window is in front. You play on as soon as it is closed.
+- A mod with a window of its own, such as an editor, has the keys and the mouse while its window is in front. So has a mod that takes the keys for a window in the game's picture, such as FramedVI. You play on as soon as it is closed.
 - For a mod that draws its menu into the game's picture, press F6: the mouse is free, and the game gets no keys or clicks. Press F6 again to play on.
 - The port's pretend controller rests too. A mod that only listens to a controller hears nothing from your keyboard then; the keys a mod has itself still work.
 
@@ -219,6 +219,11 @@ Close the game and delete `RefinedVI.dll` and the folder `RefinedVI` from `mods`
 RefinedVI is written in Rust. [SOURCE.md](SOURCE.md) says how to build it, and what is different from TrueKeys.
 
 ## Changes
+
+**1.0.1**
+- The mouse turns the view of other mods at its full speed too, if that view follows the game's own camera. In Vice Living's Rearrange House it was much too slow, above all up and down.
+- The mouse works in a window of another mod that takes the keys from the game, such as FramedVI's wallpaper window. RefinedVI held the pointer in the middle of the picture there.
+- Tested with Vodka Continued 1.1.5.
 
 **1.0.0**
 - The first version.

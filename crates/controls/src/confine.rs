@@ -418,7 +418,8 @@ mod window {
     }
 
     fn check(hwnd: Hwnd) {
-        if FOCUS.lock().away || !os::in_front(hwnd) || MODAL.load(Relaxed) {
+        // RefinedVI: a mod that keeps the keys wants the cursor let out as well (the step says so: WANT_OUT).
+        if FOCUS.lock().away || !(os::in_front(hwnd) || os::kept_from(hwnd)) || MODAL.load(Relaxed) {
             return;
         }
         let play = PLAY.load(Relaxed);

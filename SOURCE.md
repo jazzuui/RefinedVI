@@ -66,6 +66,7 @@ Left out, because RefinedVI doesn't use them: TrueKeys' app, its patcher and its
 - `crates/controls/Cargo.toml`
 - `crates/controls/src/camera.rs`
 - `crates/controls/src/config.rs`
+- `crates/controls/src/confine.rs`
 - `crates/controls/src/door.rs`
 - `crates/controls/src/hooks.rs`
 - `crates/controls/src/interaction.rs`

@@ -345,6 +345,25 @@ pub fn in_front(hwnd: Hwnd) -> bool {
     }
 }
 
+/// Whether a mod keeps the keys and the mouse from the game while `hwnd`, the game's window, is in front all the same
+/// (RefinedVI): it has pointed the port's entry at a function of its own, which names another window or none
+/// ([`ask_as_the_port`]). FramedVI does that while its wallpaper window lies in the game's picture.
+pub fn kept_from(hwnd: Hwnd) -> bool {
+    let own = GET_FOREGROUND_WINDOW.get();
+    told_otherwise(own, PORT_FOREGROUND.or(own), hwnd)
+}
+
+/// Whether Windows' function `own` names `hwnd` and the one the port asks, `port`, doesn't.
+#[inline]
+fn told_otherwise(own: usize, port: usize, hwnd: Hwnd) -> bool {
+    if own == 0 || port == own || hwnd.is_null() {
+        return false;
+    }
+    // SAFETY: GetForegroundWindow's documented signature, which the mod's function has too.
+    let front = |f: usize| unsafe { core::mem::transmute::<usize, extern "system" fn() -> Hwnd>(f)() };
+    front(own) == hwnd && front(port) != hwnd
+}
+
 /// Whether Windows currently considers the cursor visible (`CURSOR_SHOWING`).
 pub fn cursor_showing() -> bool {
     let info = GET_CURSOR_INFO.get();
@@ -735,6 +754,39 @@ pub fn api() -> Option<&'static Api> {
 
 #[cfg(test)]
 mod tests {
+    use super::Hwnd;
+
+    extern "system" fn the_game() -> Hwnd {
+        0x10 as Hwnd
+    }
+    extern "system" fn another_program() -> Hwnd {
+        0x20 as Hwnd
+    }
+    extern "system" fn nobody() -> Hwnd {
+        core::ptr::null_mut()
+    }
+
+    #[test]
+    fn a_mod_that_keeps_the_keys_is_told_from_another_program_in_front() {
+        type Front = extern "system" fn() -> Hwnd;
+        let told = |own: Front, port: Front| super::told_otherwise(own as usize, port as usize, the_game());
+        // FramedVI's window in the game's picture: none is in front, says its function. Another mod may name one.
+        assert!(told(the_game, nobody));
+        assert!(told(the_game, another_program));
+        // Nobody has put a function of theirs there, or it says what Windows says (that window is closed).
+        assert!(!told(the_game, the_game));
+        extern "system" fn passed_on() -> Hwnd {
+            core::hint::black_box(the_game())
+        }
+        assert!(!told(the_game, passed_on));
+        // Another program is in front, whatever the mod says: Windows makes the game let go by itself.
+        assert!(!told(another_program, nobody));
+        assert!(!told(nobody, nobody));
+        // Before the game's window is known, and without the function.
+        assert!(!super::told_otherwise(the_game as Front as usize, nobody as Front as usize, core::ptr::null_mut()));
+        assert!(!super::told_otherwise(0, nobody as Front as usize, the_game()));
+    }
+
     #[test]
     fn a_sony_gamepad_is_told_from_other_devices() {
         // Size, HID, vendor, product, version, usage page 1 | usage 5 (gamepad).

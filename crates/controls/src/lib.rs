@@ -1319,10 +1319,25 @@ mod game {
         x
     }
 
+    /// The cameras take the mouse's counts themselves (camera.rs look_pull), inside their update: how far they turn
+    /// by one of them.
+    fn mouse_in_cameras(k: &Controls, state: &str, aim: bool) {
+        let m = k.cfg.mouse;
+        let mut mult = m.sensitivity;
+        if state != "foot" {
+            mult *= m.vehicle_sensitivity;
+        }
+        if aim {
+            mult *= m.aim_sensitivity;
+        }
+        camera::NATIVE_SCALE.store((camera::RADIANS_PER_COUNT * mult).to_bits(), Ordering::Relaxed);
+        camera::NATIVE_INVERT.store(m.invert_y, Ordering::Relaxed);
+        camera::NATIVE_ON.store(true, Ordering::Release);
+    }
+
     /// RefinedVI: the mouse as a controller's right stick, for a view that isn't the player's camera. The game
     /// leaves out a stick's first quarter, so the least movement begins there.
-    fn mouse_as_stick(k: &mut Controls, state: &str) {
-        let (dx, dy) = camera::take();
+    fn mouse_as_stick(k: &mut Controls, state: &str, (dx, dy): (i32, i32)) {
         let m = k.cfg.mouse;
         let s = 0.025 * m.sensitivity * if state == "foot" { 1.0 } else { m.vehicle_sensitivity };
         let (x, y) = (dx as f32 * s, dy as f32 * s * m.vertical_sensitivity * if m.invert_y { -1.0 } else { 1.0 });
@@ -2276,8 +2291,10 @@ mod game {
         // RefinedVI: a mod's page in a window of its own (ModMee's editor) has the keys while it is in front,
         // and the overlay key isn't looked at: pressed in there it switched the mode on, and couldn't switch
         // it off again.
-        let page = !host::native::on() && window.is_some_and(|h| {
-            let game = HOOKED_HWND.load(Ordering::Acquire);
+        // The same while a mod keeps the keys for a window in the game's own picture (os.rs kept_from).
+        let game = HOOKED_HWND.load(Ordering::Acquire);
+        let kept = !host::native::on() && k.world && game != 0 && host::os::kept_from(game as host::os::Hwnd);
+        let page = kept || !host::native::on() && window.is_some_and(|h| {
             crate::overlay::page_in_front(k.world, h as isize, game, || {
                 host::os::is_overlay_window(h) || host::os::is_smaller_window(h, game as host::os::Hwnd)
             }) || host::os::property(h, MOD_PAGE) == PAGE_WAITS_FOR_A_KEY
@@ -3714,6 +3731,7 @@ mod game {
             // Let go at every step: whoever moves it there sets it again below.
             hooks::set_right_stick(None);
         }
+        let for_stick = camera::take_for_stick();
         if other_view != k.other_view {
             k.other_view = other_view;
             k.log.line(if other_view { "MOUSE as the right stick: the game shows another view" } else { "MOUSE the player's camera again" });
@@ -3861,23 +3879,22 @@ mod game {
             }
             k.cam_pending = None;
         } else if other_view && !wheel_now {
-            camera::NATIVE_ON.store(false, Ordering::Release);
-            mouse_as_stick(k, state);
+            // Both at once: the camera behind that view turns exactly by the mouse, for the views that follow it
+            // (a mod's), and the view itself gets a controller's stick, which is all the game's own ones know.
+            let behind = camera::behind_other_view();
+            if native {
+                mouse_in_cameras(k, state, aim);
+            } else {
+                camera::NATIVE_ON.store(false, Ordering::Release);
+            }
+            if !(native && behind) {
+                let _ = camera::take();
+            }
+            mouse_as_stick(k, state, for_stick);
             k.wheel_was_open = false;
             k.cam_pending = None;
         } else if native && live && !wheel_now && !menu_blocks_look {
-            // The cameras take the counts themselves (camera.rs look_pull), inside their update.
-            let m = k.cfg.mouse;
-            let mut mult = m.sensitivity;
-            if state != "foot" {
-                mult *= m.vehicle_sensitivity;
-            }
-            if aim {
-                mult *= m.aim_sensitivity;
-            }
-            camera::NATIVE_SCALE.store((camera::RADIANS_PER_COUNT * mult).to_bits(), Ordering::Relaxed);
-            camera::NATIVE_INVERT.store(m.invert_y, Ordering::Relaxed);
-            camera::NATIVE_ON.store(true, Ordering::Release);
+            mouse_in_cameras(k, state, aim);
             if k.wheel_was_open {
                 hooks::set_right_stick(None);
                 k.wheel_was_open = false;
@@ -3961,6 +3978,9 @@ mod game {
         // Behind a mod's page it isn't: that window has the cursor, as any other program's would.
         if k.overlay.active() {
             crate::confine::sync_state(window.map(|_| game_window()).filter(|h| !h.is_null()), false, true, now);
+        } else if kept {
+            // RefinedVI: that window is in the game's picture, so its pointer is the game window's.
+            crate::confine::sync_state(Some(game_window()), false, true, now);
         } else if k.behind.on() && window.is_some_and(|h| h == game_window()) {
             // RefinedVI: another mod's page over the pause menu waits for a key. Its pointer stays as it is: told that
             // nobody wants it out, the window would put it into the middle.

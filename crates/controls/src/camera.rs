@@ -121,6 +121,8 @@ pub unsafe fn frame(base: usize) -> u32 {
 }
 
 static RAW_DELTA: AtomicPair = AtomicPair::new();
+/// RefinedVI: the same movement once more, for a view that isn't the player's ([`take_for_stick`]).
+static STICK_DELTA: AtomicPair = AtomicPair::new();
 static RAW_EVENTS: AtomicI32 = AtomicI32::new(0);
 /// Diagnostics: WM_INPUT messages seen, reads that failed (and the last return), absolute events.
 pub static SEEN: AtomicI32 = AtomicI32::new(0);
@@ -152,6 +154,7 @@ pub fn set_focused(focused: bool) {
     let was = RAW_FOCUSED.swap(focused, Ordering::Relaxed);
     if was && !focused {
         RAW_DELTA.clear();
+        STICK_DELTA.clear();
     }
 }
 
@@ -340,6 +343,7 @@ pub fn on_raw_input(lparam: isize) {
 /// Mouse movement, in counts.
 pub fn add_counts(dx: i32, dy: i32) {
     RAW_DELTA.add(dx, dy);
+    STICK_DELTA.add(dx, dy);
     if dx != 0 || dy != 0 {
         MOVED.fetch_add(dx.unsigned_abs().saturating_add(dy.unsigned_abs()), Ordering::Relaxed);
         note_mouse_move();
@@ -357,6 +361,12 @@ pub fn take_moved() -> u32 {
 /// Mouse counts since the last call.
 pub fn take() -> (i32, i32) {
     RAW_DELTA.take()
+}
+
+/// RefinedVI: the same counts for the right stick, which a view that isn't the player's gets while the camera behind
+/// it takes them from [`take`]. The step calls it every time, so that nothing gathers in the meantime.
+pub fn take_for_stick() -> (i32, i32) {
+    STICK_DELTA.take()
 }
 
 pub fn raw_events() -> i32 {
@@ -500,6 +510,28 @@ pub unsafe fn other_view(base: usize) -> bool {
     shown != 0 && shown != own && host::sys::now_us().saturating_sub(FREE_US.load(Ordering::Relaxed)) > 200_000
 }
 
+/// RefinedVI: the player's camera runs on behind a view that isn't its own, and some views follow it (ViceLiving's
+/// Rearrange House asks where it looks). So it takes the mouse there too, while the view gets the same movement as a
+/// controller's stick. Until this moment (us) what the game makes of that stick doesn't turn the camera as well.
+static STICK_IS_MOUSE_UNTIL: AtomicU64 = AtomicU64::new(0);
+/// When a camera asked for the look input last (us).
+static LOOK_US: AtomicU64 = AtomicU64::new(0);
+
+/// RefinedVI: the step, in a view that isn't the player's. True if a camera behind it takes the mouse's counts.
+/// (The game's own curve runs a stick out for a moment after it is let go: hence a little longer.)
+pub fn behind_other_view() -> bool {
+    let now = host::sys::now_us();
+    STICK_IS_MOUSE_UNTIL.store(now + 300_000, Ordering::Relaxed);
+    now.saturating_sub(LOOK_US.load(Ordering::Relaxed)) < 250_000
+}
+
+/// RefinedVI: the game gives the look input no strength in this camera, by one of the two factors it multiplies it
+/// with (+0x20, +0x30), or has no curve for it (the list at +0x340).
+unsafe fn look_is_off(block: usize) -> bool {
+    let none = |o: usize| ((block + o) as *const [f32; 2]).read_unaligned() == [0.0; 2];
+    none(0x20) || none(0x30) || ((block + 0x34C) as *const u32).read_unaligned() == 0
+}
+
 /// RefinedVI: the look actions don't turn the free camera now, because they move something else (a light in the
 /// Photo Studio).
 pub fn look_is_elsewhere() -> bool {
@@ -611,6 +643,8 @@ unsafe extern "system" fn look_pull(block: usize, flag: usize) -> u64 {
     }
     // The mod's step, when the pad update doesn't run it: it gathers the mouse counts taken below.
     crate::hooks::fallback_frame();
+    let now = host::sys::now_us();
+    LOOK_US.store(now, Ordering::Relaxed);
     LOOK_CALLS_SEEN.fetch_add(1, Ordering::Relaxed);
     LAST_BLOCK.store(block, Ordering::Relaxed);
     #[cfg(feature = "look")]
@@ -632,7 +666,10 @@ unsafe extern "system" fn look_pull(block: usize, flag: usize) -> u64 {
     if !NATIVE_ON.load(Ordering::Relaxed) {
         return r;
     }
-    let now = host::sys::now_us();
+    let behind = now < STICK_IS_MOUSE_UNTIL.load(Ordering::Relaxed);
+    if behind {
+        (block as *mut [f32; 2]).write_unaligned([0.0; 2]);
+    }
     let engine_ms = core::ptr::read_volatile((base + ENGINE_TIME_MS) as *const u32);
     let last_us = LATCH_US.load(Ordering::Relaxed);
     let last_block = LATCH_BLOCK.load(Ordering::Relaxed);
@@ -653,7 +690,7 @@ unsafe extern "system" fn look_pull(block: usize, flag: usize) -> u64 {
         LOOK_DY.fetch_add(dy, Ordering::Relaxed);
         (dx, dy)
     };
-    if dx == 0 && dy == 0 {
+    if dx == 0 && dy == 0 || behind && look_is_off(block) {
         return r;
     }
     if let Some(d) = director(base) {
